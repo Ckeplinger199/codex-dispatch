@@ -1,0 +1,4 @@
+interface:
+  display_name: "Codex Dispatch"
+  short_description: "Route work to the cheapest capable Codex lane"
+  default_prompt: "Use $codex-dispatch to route and execute this task with strong results and deliberate token discipline."

@@ -1,0 +1,36 @@
+{
+  "name": "codex-dispatch",
+  "version": "0.1.0",
+  "description": "Task-aware Codex delegation that keeps the user-selected model on the critical path while spending worker tokens deliberately.",
+  "author": {
+    "name": "Cameron Keplinger"
+  },
+  "license": "MIT",
+  "keywords": [
+    "orchestration",
+    "delegation",
+    "token-efficiency",
+    "routing",
+    "subagents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Codex Dispatch",
+    "shortDescription": "Route each task to the cheapest capable Codex lane.",
+    "longDescription": "Codex Dispatch keeps the user-selected model as the primary and critical-path owner. It classifies work by value, ambiguity, risk, scope, parallelism, and verification needs; delegates only bounded support work under applicable routing policy; escalates from evidence; and includes compatible Tag Team, multi-lane, and Code Red modes.",
+    "developerName": "Cameron Keplinger",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write",
+      "Hooks",
+      "Context Injection"
+    ],
+    "defaultPrompt": [
+      "Use Codex Dispatch to execute this with deliberate token discipline.",
+      "Audit this task and choose the cheapest capable agent topology.",
+      "Run this in Codex Dispatch Tag Team mode."
+    ]
+  }
+}

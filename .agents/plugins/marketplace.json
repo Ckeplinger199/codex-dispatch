@@ -1,0 +1,20 @@
+{
+  "name": "codex-dispatch",
+  "interface": {
+    "displayName": "Codex Dispatch"
+  },
+  "plugins": [
+    {
+      "name": "codex-dispatch",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-dispatch"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

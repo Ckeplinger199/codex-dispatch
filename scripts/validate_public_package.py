@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -55,11 +56,16 @@ def main() -> int:
         re.compile(r"sk-[A-Za-z0-9]{20,}"),
         re.compile(r"BEGIN (?:RSA |OPENSSH )?" + "PRIVATE KEY"),
     ]
-    for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
-            continue
+    tracked = subprocess.run(
+        ["git", "ls-files", "-z"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+    ).stdout.decode().split("\0")
+    for relative in filter(None, tracked):
+        path = ROOT / relative
         if "__pycache__" in path.parts or path.suffix in {".pyc", ".pyo"}:
-            fail(f"generated cache file present: {path.relative_to(ROOT)}")
+            fail(f"generated cache file is tracked: {relative}")
         text = path.read_text(errors="ignore")
         for pattern in forbidden:
             if pattern.search(text):
